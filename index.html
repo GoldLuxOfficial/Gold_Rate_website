@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Latest Pakistan gold rates, 24K, 22K and 21K gold prices, market updates and gold news.">
+<title>Pakistan Gold Rate - Live Gold Prices</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#10151d;color:#fff;line-height:1.6}
+header{background:#080c12;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #333}
+.logo{font-size:23px;color:#e8bd55;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 18px;font-weight:bold}
+.login{background:#e8bd55;color:#111}
+nav{background:#171f2b;padding:13px 5%;display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+.hero{text-align:center;padding:38px 15px}
+.hero h1{font-size:30px;color:#f2cc70}
+.hero p{color:#bbb;margin-top:8px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.update{text-align:center;color:#aaa;font-size:13px;margin:15px}
+.status{color:#e8bd55;text-align:center;font-size:13px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:22px 0}
+.card{background:#1c2634;padding:22px;border-radius:12px;border:1px solid #354153;text-align:center}
+.card h3{color:#e8bd55;font-size:20px}
+.price{font-size:25px;font-weight:bold;margin:12px 0}
+.card p{color:#aaa;font-size:13px}
+.section-title{color:#e8bd55;margin:30px 0 15px}
+.ad-horizontal{min-height:90px;background:#1b2430;border:1px dashed #697384;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#929eaf;margin:25px 0;text-align:center;padding:12px}
+.ad-vertical{min-height:250px;background:#1b2430;border:1px dashed #697384;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#929eaf;text-align:center;padding:10px}
+.content-layout{display:grid;grid-template-columns:1fr 250px;gap:20px}
+.blog{background:#1c2634;padding:18px;border-radius:10px;margin-bottom:15px}
+.blog h3{color:#f2cc70;margin-bottom:8px}
+.blog p{color:#bbb}
+input{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #555;background:#10151d;color:white}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#1c2634;padding:25px;border-radius:12px;width:100%;max-width:380px}
+.modal-box h2{color:#e8bd55;margin-bottom:12px}
+.close{float:right;background:#333;color:white}
+.submit{background:#e8bd55;color:#111;width:100%;margin-top:10px}
+footer{background:#080c12;padding:25px;text-align:center;color:#aaa;margin-top:35px}
+@media(max-width:700px){.content-layout{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">★ GOLD RATE PAKISTAN</div>
+<button class="login" onclick="openLogin()">Login / Signup</button>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#rates">Gold Rates</a>
+<a href="#blog">Gold News</a>
+<a href="#about">About Us</a>
+</nav>
+
+<section class="hero" id="home">
+<h1>Pakistan Live Gold Rates</h1>
+<p>Latest International Gold Prices in Pakistani Rupees</p>
+</section>
+
+<div class="container">
+
+<div class="ad-horizontal">
+<!-- ADSTERRA HORIZONTAL AD CODE GOES HERE -->
+Horizontal Advertisement
+</div>
+
+<h2 class="section-title" id="rates">Today's Gold Rates</h2>
+
+<div class="update" id="updated">Loading gold rates...</div>
+<div class="status" id="status">Connecting to gold price service...</div>
+
+<div class="rates">
+<div class="card">
+<h3>24K Gold</h3>
+<div class="price" id="rate24">--</div>
+<p>Per Tola (PKR)</p>
+</div>
+
+<div class="card">
+<h3>22K Gold</h3>
+<div class="price" id="rate22">--</div>
+<p>Per Tola (PKR)</p>
+</div>
+
+<div class="card">
+<h3>21K Gold</h3>
+<div class="price" id="rate21">--</div>
+<p>Per Tola (PKR)</p>
+</div>
+
+<div class="card">
+<h3>24K Gold</h3>
+<div class="price" id="gram24">--</div>
+<p>Per Gram (PKR)</p>
+</div>
+</div>
+
+<p style="color:#aaa;font-size:12px;text-align:center">
+International spot-price estimate. Local Sarafa market rates may differ.
+</p>
+
+<div class="ad-horizontal">
+<!-- ADSTERRA SECOND HORIZONTAL AD CODE GOES HERE -->
+Horizontal Advertisement
+</div>
+
+<h2 class="section-title" id="blog">Gold Market News & Blog</h2>
+
+<div class="content-layout">
+<div>
+<article class="blog">
+<h3>Gold Investment Guide</h3>
+<p>Learn about gold investment, market trends and the importance of checking gold prices before buying.</p>
+</article>
+
+<article class="blog">
+<h3>24K vs 22K Gold</h3>
+<p>Understand the difference between 24K and 22K gold and learn about gold purity.</p>
+</article>
+
+<article class="blog">
+<h3>Gold Market Updates</h3>
+<p>Follow international gold market movements and understand their impact on Pakistan.</p>
+</article>
+</div>
+
+<aside class="ad-vertical">
+<!-- ADSTERRA VERTICAL AD CODE GOES HERE -->
+Vertical Advertisement
+</aside>
+</div>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+<p style="color:#bbb">
+Gold Rate Pakistan provides gold price estimates, gold market information,
+investment education and useful gold-related articles.
+</p>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Gold Rate Pakistan. All Rights Reserved.</p>
+<p>Gold prices are indicative and may change.</p>
+</footer>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="closeLogin()">X</button>
+<h2>Login / Signup</h2>
+<p style="color:#aaa">Demo account interface</p>
+<form onsubmit="demoLogin(event)">
+<input type="email" placeholder="Email Address" required>
+<input type="password" placeholder="Password" required>
+<button class="submit" type="submit">Continue</button>
+</form>
+<p id="loginMessage" style="color:#e8bd55;margin-top:12px"></p>
+</div>
+</div>
+
+<script>
+function money(value){
+return "Rs. " + Math.round(value).toLocaleString("en-PK");
+}
+
+async function updateGoldRates(){
+const status=document.getElementById("status");
+
+try{
+const results=await Promise.all([
+fetch("https://api.gold-api.com/price/XAU"),
+fetch("https://open.er-api.com/v6/latest/USD")
+]);
+
+if(!results[0].ok || !results[1].ok){
+throw new Error("Price service unavailable");
+}
+
+const gold=await results[0].json();
+const currency=await results[1].json();
+
+const usdPrice=Number(gold.price);
+const usdToPkr=Number(currency.rates.PKR);
+
+if(!Number.isFinite(usdPrice) || !Number.isFinite(usdToPkr) ||
+usdPrice<=0 || usdToPkr<=0){
+throw new Error("Invalid price data");
+}
+
+const ounceInGrams=31.1034768;
+const tolaInGrams=11.6638;
+
+const price24=usdPrice*usdToPkr/ounceInGrams;
+const price22=price24*22/24;
+const price21=price24*21/24;
+
+document.getElementById("rate24").textContent=money(price24*tolaInGrams);
+document.getElementById("rate22").textContent=money(price22*tolaInGrams);
+document.getElementById("rate21").textContent=money(price21*tolaInGrams);
+document.getElementById("gram24").textContent=money(price24);
+
+document.getElementById("updated").textContent=
+"Last updated: "+new Date().toLocaleString();
+
+status.textContent="International price data loaded successfully.";
+
+}catch(error){
+status.textContent="Live rate unavailable. Please try again later.";
+document.getElementById("updated").textContent=
+"Waiting for price service.";
+}
+}
+
+function openLogin(){
+document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+document.getElementById("loginModal").style.display="none";
+}
+
+function demoLogin(event){
+event.preventDefault();
+document.getElementById("loginMessage").textContent=
+"Demo only: Real account authentication is not connected yet.";
+}
+
+updateGoldRates();
+setInterval(updateGoldRates,300000);
+</script>
+
+</body>
+</html>
