@@ -1,239 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Latest Pakistan gold rates, 24K, 22K and 21K gold prices, market updates and gold news.">
-<title>Pakistan Gold Rate - Live Gold Prices</title>
+<meta name="description" content="Live international gold prices in USD, PKR, AED and SAR.">
+<meta name="theme-color" content="#101522">
+<title>GoldLux | International Live Gold Rates</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#10151d;color:#fff;line-height:1.6}
-header{background:#080c12;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #333}
-.logo{font-size:23px;color:#e8bd55;font-weight:bold}
-button{cursor:pointer;border:0;border-radius:7px;padding:11px 18px;font-weight:bold}
-.login{background:#e8bd55;color:#111}
-nav{background:#171f2b;padding:13px 5%;display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-.hero{text-align:center;padding:38px 15px}
-.hero h1{font-size:30px;color:#f2cc70}
-.hero p{color:#bbb;margin-top:8px}
-.container{max-width:1100px;margin:auto;padding:15px}
-.update{text-align:center;color:#aaa;font-size:13px;margin:15px}
-.status{color:#e8bd55;text-align:center;font-size:13px}
-.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:22px 0}
-.card{background:#1c2634;padding:22px;border-radius:12px;border:1px solid #354153;text-align:center}
-.card h3{color:#e8bd55;font-size:20px}
-.price{font-size:25px;font-weight:bold;margin:12px 0}
-.card p{color:#aaa;font-size:13px}
-.section-title{color:#e8bd55;margin:30px 0 15px}
-.ad-horizontal{min-height:90px;background:#1b2430;border:1px dashed #697384;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#929eaf;margin:25px 0;text-align:center;padding:12px}
-.ad-vertical{min-height:250px;background:#1b2430;border:1px dashed #697384;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#929eaf;text-align:center;padding:10px}
-.content-layout{display:grid;grid-template-columns:1fr 250px;gap:20px}
-.blog{background:#1c2634;padding:18px;border-radius:10px;margin-bottom:15px}
-.blog h3{color:#f2cc70;margin-bottom:8px}
-.blog p{color:#bbb}
-input{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #555;background:#10151d;color:white}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#1c2634;padding:25px;border-radius:12px;width:100%;max-width:380px}
-.modal-box h2{color:#e8bd55;margin-bottom:12px}
-.close{float:right;background:#333;color:white}
-.submit{background:#e8bd55;color:#111;width:100%;margin-top:10px}
-footer{background:#080c12;padding:25px;text-align:center;color:#aaa;margin-top:35px}
-@media(max-width:700px){.content-layout{grid-template-columns:1fr}.hero h1{font-size:25px}}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#fff;
+background:radial-gradient(ellipse at top,#29354c 0%,#101522 55%,#080c14 100%);
+}
+:root{--gold:#f2d28a;--muted:#aebbd0}
+header{
+padding:27px 15px;text-align:center;
+background:rgba(255,255,255,.045);
+border-bottom:1px solid rgba(242,210,138,.3);
+backdrop-filter:blur(18px)
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+header p{color:var(--muted);font-size:13px;letter-spacing:1px}
+.status{color:#8ee3a5;font-size:12px}
+nav{
+display:flex;justify-content:center;gap:22px;
+padding:16px;flex-wrap:wrap;
+background:rgba(255,255,255,.025)
+}
+nav a{color:var(--gold);text-decoration:none;font-size:14px}
+.container{max-width:1200px;margin:auto;padding:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px}
+.main{min-width:0}
+.glass{
+background:rgba(255,255,255,.075);
+border:1px solid rgba(255,255,255,.13);
+border-radius:18px;padding:22px;margin:17px 0;
+backdrop-filter:blur(18px);
+box-shadow:0 12px 35px rgba(0,0,0,.22)
+}
+h2{color:var(--gold);margin-top:0}
+.hero{text-align:center;padding:36px 15px}
+.big{font-size:clamp(32px,6vw,49px);font-weight:bold;color:var(--gold);margin:15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pricecard{
+background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.025));
+border:1px solid rgba(242,210,138,.23);
+border-radius:16px;padding:20px
+}
+.price{font-size:25px;font-weight:bold;color:var(--gold);margin:12px 0}
+select,input{
+width:100%;padding:14px;margin:10px 0;
+border-radius:10px;background:#182438;color:white;
+border:1px solid #786746;font-size:15px
+}
+button{
+padding:13px 20px;border:0;border-radius:10px;
+background:linear-gradient(120deg,#b78b3c,#f5d990);
+color:#15120b;font-weight:bold;cursor:pointer
+}
+.ad{
+min-height:110px;
+margin:20px 0;
+border:1px dashed rgba(242,210,138,.48);
+border-radius:13px;
+background:rgba(255,255,255,.035);
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;text-align:center;
+color:var(--gold);padding:12px;overflow:hidden
+}
+.ad small{color:var(--muted);margin:5px}
+.ad-code{width:100%;text-align:center}
+.horizontal{min-height:110px}
+.vertical{min-height:610px;margin-top:17px}
+.vertical-title{color:var(--gold);text-align:center;font-size:12px}
+.mobile-ad{display:none}
+.news-card{
+padding:16px;background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.09);
+border-radius:12px;margin:12px 0
+}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+.layout{display:block}
+.sidebar{display:none}
+.grid{grid-template-columns:1fr}
+.desktop-ad{display:none}
+.mobile-ad{display:flex;min-height:80px}
+.logo{font-size:25px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">★ GOLD RATE PAKISTAN</div>
-<button class="login" onclick="openLogin()">Login / Signup</button>
+<div class="logo">✦ GOLDLUX ✦</div>
+<p>GLOBAL INTERNATIONAL GOLD MARKET</p>
+<div class="status" id="status">Connecting to live market...</div>
 </header>
 
 <nav>
-<a href="#home">Home</a>
 <a href="#rates">Gold Rates</a>
-<a href="#blog">Gold News</a>
-<a href="#about">About Us</a>
+<a href="#calculator">Calculator</a>
+<a href="#news">Market News</a>
+<a href="#about">About</a>
 </nav>
-
-<section class="hero" id="home">
-<h1>Pakistan Live Gold Rates</h1>
-<p>Latest International Gold Prices in Pakistani Rupees</p>
-</section>
 
 <div class="container">
 
-<div class="ad-horizontal">
-<!-- ADSTERRA HORIZONTAL AD CODE GOES HERE -->
-Horizontal Advertisement
-</div>
-
-<h2 class="section-title" id="rates">Today's Gold Rates</h2>
-
-<div class="update" id="updated">Loading gold rates...</div>
-<div class="status" id="status">Connecting to gold price service...</div>
-
-<div class="rates">
-<div class="card">
-<h3>24K Gold</h3>
-<div class="price" id="rate24">--</div>
-<p>Per Tola (PKR)</p>
-</div>
-
-<div class="card">
-<h3>22K Gold</h3>
-<div class="price" id="rate22">--</div>
-<p>Per Tola (PKR)</p>
-</div>
-
-<div class="card">
-<h3>21K Gold</h3>
-<div class="price" id="rate21">--</div>
-<p>Per Tola (PKR)</p>
-</div>
-
-<div class="card">
-<h3>24K Gold</h3>
-<div class="price" id="gram24">--</div>
-<p>Per Gram (PKR)</p>
+<!-- AD 1: TOP HORIZONTAL BANNER -->
+<div class="ad horizontal">
+<strong>ADVERTISEMENT 01</strong>
+<small>Horizontal Banner - 728 × 90</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA HORIZONTAL AD CODE HERE -->
 </div>
 </div>
 
-<p style="color:#aaa;font-size:12px;text-align:center">
-International spot-price estimate. Local Sarafa market rates may differ.
-</p>
+<div class="layout">
 
-<div class="ad-horizontal">
-<!-- ADSTERRA SECOND HORIZONTAL AD CODE GOES HERE -->
-Horizontal Advertisement
+<main class="main">
+
+<section class="glass hero">
+<p class="muted">INTERNATIONAL GOLD SPOT PRICE</p>
+<div class="big" id="international">Loading...</div>
+<p class="muted">USD per Troy Ounce</p>
+<p class="muted" id="updated">Waiting for market data...</p>
+<button onclick="updatePrices()">↻ Refresh Gold Rates</button>
+</section>
+
+<!-- AD 2: HORIZONTAL BANNER -->
+<div class="ad horizontal">
+<strong>ADVERTISEMENT 02</strong>
+<small>Horizontal Banner - 728 × 90</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA HORIZONTAL AD CODE HERE -->
+</div>
 </div>
 
-<h2 class="section-title" id="blog">Gold Market News & Blog</h2>
+<section class="glass" id="rates">
+<h2>✦ Select Your Currency</h2>
+<select id="currency" onchange="render()">
+<option value="USD">USA - USD ($)</option>
+<option value="PKR">Pakistan - PKR (Rs)</option>
+<option value="AED">UAE - AED</option>
+<option value="SAR">Saudi Arabia - SAR</option>
+</select>
+</section>
 
-<div class="content-layout">
-<div>
-<article class="blog">
-<h3>Gold Investment Guide</h3>
-<p>Learn about gold investment, market trends and the importance of checking gold prices before buying.</p>
-</article>
-
-<article class="blog">
-<h3>24K vs 22K Gold</h3>
-<p>Understand the difference between 24K and 22K gold and learn about gold purity.</p>
-</article>
-
-<article class="blog">
-<h3>Gold Market Updates</h3>
-<p>Follow international gold market movements and understand their impact on Pakistan.</p>
-</article>
+<div class="grid" id="prices">
+<div class="pricecard">Loading prices...</div>
 </div>
 
-<aside class="ad-vertical">
-<!-- ADSTERRA VERTICAL AD CODE GOES HERE -->
-Vertical Advertisement
-</aside>
+<!-- AD 3: MOBILE BANNER -->
+<div class="ad mobile-ad">
+<strong>MOBILE ADVERTISEMENT</strong>
+<small>Mobile Banner - 320 × 50</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA MOBILE BANNER CODE HERE -->
+</div>
 </div>
 
-<section id="about">
-<h2 class="section-title">About Us</h2>
-<p style="color:#bbb">
-Gold Rate Pakistan provides gold price estimates, gold market information,
-investment education and useful gold-related articles.
+<!-- AD 4: HORIZONTAL BANNER -->
+<div class="ad horizontal desktop-ad">
+<strong>ADVERTISEMENT 03</strong>
+<small>Horizontal Banner - 728 × 90</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA HORIZONTAL AD CODE HERE -->
+</div>
+</div>
+
+<section class="glass" id="calculator">
+<h2>Gold Price Calculator</h2>
+<p class="muted">Calculate estimated gold value.</p>
+
+<select id="karat">
+<option value="24">24 Karat</option>
+<option value="22">22 Karat</option>
+<option value="21">21 Karat</option>
+<option value="18">18 Karat</option>
+</select>
+
+<input id="grams" type="number" min="0" placeholder="Enter gold weight in grams">
+
+<button onclick="calculate()">Calculate Price</button>
+<h2 id="result">Estimated Value: --</h2>
+</section>
+
+<section class="glass" id="news">
+<h2>Latest Gold Market News</h2>
+<div class="news-card">
+<h3>International Gold Market</h3>
+<p class="muted">Follow international gold prices and market movements.</p>
+</div>
+<div class="news-card">
+<h3>Daily Gold Updates</h3>
+<p class="muted">Stay updated with gold market information and price trends.</p>
+</div>
+</section>
+
+<!-- AD 5: HORIZONTAL BANNER -->
+<div class="ad horizontal">
+<strong>ADVERTISEMENT 04</strong>
+<small>Horizontal Banner - 728 × 90</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA HORIZONTAL AD CODE HERE -->
+</div>
+</div>
+
+<section class="glass" id="about">
+<h2>About GoldLux</h2>
+<p class="muted">
+GoldLux provides international gold spot prices and currency conversions.
+Check estimated 24K, 22K, 21K and 18K prices in different currencies.
+Local market rates may differ.
 </p>
 </section>
+
+</main>
+
+<!-- DESKTOP VERTICAL SIDEBAR AD -->
+<aside class="sidebar">
+<div class="ad vertical">
+<div class="vertical-title">VERTICAL AD</div>
+<small>160 × 600</small>
+<div class="ad-code">
+<!-- PASTE ADSTERRA VERTICAL AD CODE HERE -->
+</div>
+</div>
+</aside>
 
 </div>
 
 <footer>
-<p>© 2026 Gold Rate Pakistan. All Rights Reserved.</p>
-<p>Gold prices are indicative and may change.</p>
+<div class="logo">GOLDLUX</div>
+<p>International Gold Rate Information</p>
+<p>© 2026 GoldLux. All Rights Reserved.</p>
+<p>Prices are indicative and may differ from local jewellery rates.</p>
 </footer>
 
-<div class="modal" id="loginModal">
-<div class="modal-box">
-<button class="close" onclick="closeLogin()">X</button>
-<h2>Login / Signup</h2>
-<p style="color:#aaa">Demo account interface</p>
-<form onsubmit="demoLogin(event)">
-<input type="email" placeholder="Email Address" required>
-<input type="password" placeholder="Password" required>
-<button class="submit" type="submit">Continue</button>
-</form>
-<p id="loginMessage" style="color:#e8bd55;margin-top:12px"></p>
-</div>
 </div>
 
 <script>
-function money(value){
-return "Rs. " + Math.round(value).toLocaleString("en-PK");
-}
+let gold=null;
+let rates={};
 
-async function updateGoldRates(){
-const status=document.getElementById("status");
+const symbols={
+USD:"$",PKR:"Rs ",AED:"AED ",SAR:"SAR "
+};
+
+async function updatePrices(){
+document.getElementById("status").textContent="Updating market prices...";
 
 try{
-const results=await Promise.all([
+const [g,f]=await Promise.all([
 fetch("https://api.gold-api.com/price/XAU"),
 fetch("https://open.er-api.com/v6/latest/USD")
 ]);
 
-if(!results[0].ok || !results[1].ok){
-throw new Error("Price service unavailable");
-}
+if(!g.ok||!f.ok)throw Error("API unavailable");
 
-const gold=await results[0].json();
-const currency=await results[1].json();
+const goldData=await g.json();
+const fx=await f.json();
 
-const usdPrice=Number(gold.price);
-const usdToPkr=Number(currency.rates.PKR);
+if(!goldData.price||!fx.rates)throw Error("Invalid data");
 
-if(!Number.isFinite(usdPrice) || !Number.isFinite(usdToPkr) ||
-usdPrice<=0 || usdToPkr<=0){
-throw new Error("Invalid price data");
-}
+gold=Number(goldData.price);
+rates=fx.rates;
 
-const ounceInGrams=31.1034768;
-const tolaInGrams=11.6638;
+if(!rates.PKR||!rates.AED||!rates.SAR)
+throw Error("Currency data missing");
 
-const price24=usdPrice*usdToPkr/ounceInGrams;
-const price22=price24*22/24;
-const price21=price24*21/24;
+document.getElementById("status").textContent="● LIVE DATA CONNECTED";
 
-document.getElementById("rate24").textContent=money(price24*tolaInGrams);
-document.getElementById("rate22").textContent=money(price22*tolaInGrams);
-document.getElementById("rate21").textContent=money(price21*tolaInGrams);
-document.getElementById("gram24").textContent=money(price24);
+document.getElementById("international").textContent=
+"$"+gold.toLocaleString("en-US",{maximumFractionDigits:2});
 
 document.getElementById("updated").textContent=
-"Last updated: "+new Date().toLocaleString();
+"Last Updated: "+new Date().toLocaleString();
 
-status.textContent="International price data loaded successfully.";
+render();
 
 }catch(error){
-status.textContent="Live rate unavailable. Please try again later.";
-document.getElementById("updated").textContent=
-"Waiting for price service.";
+document.getElementById("status").textContent=
+"Market data unavailable. Please retry.";
 }
 }
 
-function openLogin(){
-document.getElementById("loginModal").style.display="flex";
+function render(){
+if(!gold)return;
+
+const c=document.getElementById("currency").value;
+const symbol=symbols[c];
+const rate=rates[c];
+
+const fmt=n=>symbol+n.toLocaleString("en-US",{
+maximumFractionDigits:2
+});
+
+let html="";
+
+[24,22,21,18].forEach(k=>{
+const gram=gold*rate*(k/24)/31.1034768;
+const tola=gram*11.6638038;
+const ounce=gold*rate*(k/24);
+
+html+=`
+<div class="pricecard">
+<p class="muted">PURE GOLD ${k}K</p>
+<h2>${k} Karat Gold</h2>
+<div class="price">${fmt(gram)}</div>
+<p>Price Per Gram</p>
+<p><b>${fmt(tola)}</b> Per Tola</p>
+<p class="muted">${fmt(ounce)} Per Ounce</p>
+</div>`;
+});
+
+document.getElementById("prices").innerHTML=html;
 }
 
-function closeLogin(){
-document.getElementById("loginModal").style.display="none";
+function calculate(){
+if(!gold){
+alert("Gold price is not available yet.");
+return;
 }
 
-function demoLogin(event){
-event.preventDefault();
-document.getElementById("loginMessage").textContent=
-"Demo only: Real account authentication is not connected yet.";
+const c=document.getElementById("currency").value;
+const k=Number(document.getElementById("karat").value);
+const grams=Number(document.getElementById("grams").value);
+
+if(!Number.isFinite(grams)||grams<=0){
+alert("Please enter a valid weight.");
+return;
 }
 
-updateGoldRates();
-setInterval(updateGoldRates,300000);
+const value=gold*rates[c]*(k/24)/31.1034768*grams;
+
+document.getElementById("result").textContent=
+"Estimated Value: "+symbols[c]+value.toLocaleString("en-US",{
+maximumFractionDigits:2
+});
+}
+
+updatePrices();
+setInterval(updatePrices,60000);
 </script>
 
 </body>
