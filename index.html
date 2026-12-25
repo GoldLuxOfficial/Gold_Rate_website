@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,400 +10,303 @@
 
 <style>
 :root {
-  --gold: #d6ad55;
-  --light-gold: #f4df9b;
-  --dark-gold: #8e6928;
-  --black: #080808;
-  --panel: #14120e;
-  --text: #f5f0e5;
-  --muted: #aaa18f;
+  --gold:#d6ad55;
+  --light-gold:#f4df9b;
+  --black:#080808;
+  --panel:#14120e;
+  --muted:#aaa18f;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at top,#29200f 0%,#0a0907 42%,#050505 100%);
+  color:#f5f0e5;
+  font-family:Georgia,"Times New Roman",serif;
+  line-height:1.7;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background:
-    radial-gradient(ellipse at top, #29200f 0%, #0a0907 42%, #050505 100%);
-  color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.7;
+.top-line{
+  height:3px;
+  background:linear-gradient(90deg,#5b4215,#f5dc94,#9b7027,#f5dc94,#5b4215);
 }
-
-a { color: inherit; }
-
-.top-line {
-  height: 3px;
-  background: linear-gradient(90deg, #5b4215, #f5dc94, #9b7027, #f5dc94, #5b4215);
+header{
+  text-align:center;
+  padding:30px 15px 24px;
+  background:linear-gradient(180deg,#171208,#090806);
+  border-bottom:1px solid #5b451e;
 }
-
-header {
-  text-align: center;
-  padding: 30px 15px 24px;
-  background: linear-gradient(180deg, #171208, #090806);
-  border-bottom: 1px solid #5b451e;
+.logo{
+  font-size:clamp(35px,7vw,55px);
+  font-weight:bold;
+  letter-spacing:7px;
+  color:var(--light-gold);
+  text-shadow:0 0 22px #c99b3c55;
 }
-
-.logo {
-  font-size: clamp(35px, 7vw, 55px);
-  font-weight: bold;
-  letter-spacing: 7px;
-  color: var(--light-gold);
-  text-shadow: 0 0 22px #c99b3c55;
+.logo span{color:#fff}
+.tagline{
+  color:#b7a477;
+  font:10px Arial,sans-serif;
+  letter-spacing:4px;
+  margin-top:5px;
 }
-
-.logo span { color: #fff; }
-
-.tagline {
-  color: #b7a477;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-top: 5px;
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:28px;
+  padding:14px 10px;
+  background:#0d0c09;
+  border-bottom:1px solid #3a2d17;
+  font-family:Arial,sans-serif;
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  padding: 14px 10px;
-  background: #0d0c09;
-  border-bottom: 1px solid #3a2d17;
-  font-family: Arial, sans-serif;
+nav a{
+  text-decoration:none;
+  color:#d7c18d;
+  font-size:12px;
+  letter-spacing:1px;
 }
-
-nav a {
-  text-decoration: none;
-  color: #d7c18d;
-  font-size: 12px;
-  letter-spacing: 1px;
-  transition: .3s;
+nav a:hover{color:#fff0bd}
+.container{width:92%;max-width:1120px;margin:auto}
+.hero{text-align:center;padding:65px 12px 35px}
+.eyebrow{
+  color:var(--gold);
+  font:10px Arial,sans-serif;
+  letter-spacing:5px;
+  margin-bottom:12px;
 }
-
-nav a:hover { color: #fff0bd; }
-
-.container {
-  width: 92%;
-  max-width: 1120px;
-  margin: auto;
+.hero h1{
+  color:var(--light-gold);
+  font-size:clamp(30px,6vw,48px);
+  line-height:1.2;
+  margin-bottom:14px;
 }
-
-.hero {
-  text-align: center;
-  padding: 65px 12px 35px;
+.hero p{color:#bdb29b;font:14px Arial,sans-serif}
+.gold-line{
+  width:85px;height:2px;margin:22px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
-
-.eyebrow {
-  color: var(--gold);
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 12px;
+.section-title{
+  color:var(--light-gold);
+  font-size:25px;
+  text-align:center;
+  margin:45px 0 7px;
 }
-
-.hero h1 {
-  color: var(--light-gold);
-  font-size: clamp(30px, 6vw, 48px);
-  line-height: 1.2;
-  margin-bottom: 14px;
+.section-subtitle{
+  color:var(--muted);
+  text-align:center;
+  font:12px Arial,sans-serif;
+  margin-bottom:25px;
 }
-
-.hero p {
-  color: #bdb29b;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
+.ad-slot{
+  text-align:center;
+  margin:25px auto;
+  overflow:hidden;
+  max-width:100%;
 }
-
-.gold-line {
-  width: 85px;
-  height: 2px;
-  margin: 22px auto;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+.ad-label{
+  color:#74684e;
+  font:9px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-bottom:6px;
 }
-
-.section-title {
-  color: var(--light-gold);
-  font-size: 25px;
-  text-align: center;
-  margin: 45px 0 7px;
+.ad-slot iframe{max-width:100%}
+.controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px auto;
 }
-
-.section-subtitle {
-  color: var(--muted);
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  margin-bottom: 25px;
+select,input,button{
+  background:#17140e;
+  color:#f5e6bf;
+  border:1px solid #80612a;
+  border-radius:4px;
+  padding:12px 15px;
+  font-size:14px;
 }
-
-.ad-slot {
-  text-align: center;
-  margin: 25px auto;
-  overflow: hidden;
-  max-width: 100%;
+button{
+  background:linear-gradient(135deg,#f1d58c,#a77a2b);
+  color:#171006;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.ad-label {
-  color: #74684e;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 6px;
+button:hover{background:#fff0bd}
+.status{
+  text-align:center;
+  color:#bba36d;
+  font:11px Arial,sans-serif;
+  margin:12px 0 22px;
 }
-
-.ad-slot iframe {
-  max-width: 100%;
+.rate-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
 }
-
-.controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 22px auto;
+.rate-card{
+  background:linear-gradient(145deg,#211a0e,#0e0d0a);
+  border:1px solid #755723;
+  padding:25px 12px;
+  text-align:center;
+  border-radius:5px;
+  box-shadow:0 10px 25px #0008;
+  transition:.3s;
 }
-
-select, input, button {
-  background: #17140e;
-  color: #f5e6bf;
-  border: 1px solid #80612a;
-  border-radius: 4px;
-  padding: 12px 15px;
-  font-size: 14px;
+.rate-card:hover{
+  border-color:var(--light-gold);
+  transform:translateY(-4px);
 }
-
-button {
-  background: linear-gradient(135deg, #f1d58c, #a77a2b);
-  color: #171006;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
+.rate-card h3{
+  color:var(--light-gold);
+  font-size:20px;
+  margin-bottom:12px;
 }
-
-button:hover {
-  background: #fff0bd;
-  transform: translateY(-2px);
+.price{
+  font-family:Arial,sans-serif;
+  color:#fff0bd;
+  font-size:21px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
-
-.status {
-  text-align: center;
-  color: #bba36d;
-  font: 11px Arial, sans-serif;
-  margin: 12px 0 22px;
+.unit{color:#a99c80;font:11px Arial,sans-serif;margin-top:5px}
+.tola{color:#d5b86e;font:12px Arial,sans-serif;margin-top:12px}
+.info-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:30px 0;
 }
-
-.rate-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+.info-box{
+  border:1px solid #49391e;
+  background:#100e0a;
+  padding:17px;
+  text-align:center;
 }
-
-.rate-card {
-  background: linear-gradient(145deg, #211a0e, #0e0d0a);
-  border: 1px solid #755723;
-  padding: 25px 12px;
-  text-align: center;
-  border-radius: 5px;
-  box-shadow: 0 10px 25px #0008;
-  transition: .3s;
+.info-box strong{
+  display:block;
+  color:var(--light-gold);
+  font-size:20px;
 }
-
-.rate-card:hover {
-  border-color: var(--light-gold);
-  transform: translateY(-4px);
+.info-box span{color:#a99c80;font:10px Arial,sans-serif}
+.calculator{
+  max-width:650px;
+  margin:25px auto;
+  padding:28px;
+  background:linear-gradient(145deg,#20190e,#0e0d0a);
+  border:1px solid #80612a;
+  border-radius:5px;
 }
-
-.rate-card h3 {
-  color: var(--light-gold);
-  font-size: 20px;
-  margin-bottom: 12px;
+.calculator label{
+  display:block;
+  color:#d9c18b;
+  font:12px Arial,sans-serif;
+  margin:12px 0 5px;
 }
-
-.rate-card .price {
-  font-family: Arial, sans-serif;
-  color: #fff0bd;
-  font-size: 21px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
+.calculator input,.calculator select{width:100%}
+.result{
+  margin-top:20px;
+  padding:18px;
+  background:#080806;
+  border:1px solid #4b391b;
+  text-align:center;
 }
-
-.rate-card .unit {
-  color: #a99c80;
-  font: 11px Arial, sans-serif;
-  margin-top: 5px;
+.result span{display:block;color:#aa9a77;font:11px Arial,sans-serif}
+.result strong{
+  display:block;
+  color:var(--light-gold);
+  font:bold 25px Arial,sans-serif;
+  margin-top:8px;
+  overflow-wrap:anywhere;
 }
-
-.rate-card .tola {
-  color: #d5b86e;
-  font: 12px Arial, sans-serif;
-  margin-top: 12px;
+.blog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
 }
-
-.info-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 30px 0;
+.blog-card{
+  padding:22px;
+  background:linear-gradient(145deg,#1c170e,#0d0c09);
+  border:1px solid #55401f;
 }
-
-.info-box {
-  border: 1px solid #49391e;
-  background: #100e0a;
-  padding: 17px;
-  text-align: center;
+.blog-card h3{color:var(--light-gold);font-size:18px;margin-bottom:10px}
+.blog-card p{color:#b8ae99;font:13px/1.8 Arial,sans-serif}
+.about-box{
+  background:#100e0a;
+  border:1px solid #49391e;
+  padding:25px;
+  text-align:center;
+  margin:25px 0;
 }
+.about-box p{color:#b8ae99;font:13px/1.9 Arial,sans-serif}
 
-.info-box strong {
-  display: block;
-  color: var(--light-gold);
-  font-size: 20px;
+/* AD 7 - SMART LINK DISPLAY */
+.smart-link-box{
+  max-width:650px;
+  margin:35px auto;
+  padding:22px;
+  text-align:center;
+  background:linear-gradient(145deg,#211a0e,#0e0d0a);
+  border:1px solid #80612a;
+  border-radius:5px;
 }
-
-.info-box span {
-  color: #a99c80;
-  font: 10px Arial, sans-serif;
+.smart-link-box h3{color:var(--light-gold);margin-bottom:8px}
+.smart-link-box p{
+  color:#b8ae99;
+  font:12px Arial,sans-serif;
+  margin-bottom:15px;
 }
-
-.calculator {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 28px;
-  background: linear-gradient(145deg, #20190e, #0e0d0a);
-  border: 1px solid #80612a;
-  border-radius: 5px;
+.smart-link-button{
+  display:inline-block;
+  padding:11px 24px;
+  border-radius:4px;
+  background:linear-gradient(135deg,#f1d58c,#a77a2b);
+  color:#171006;
+  text-decoration:none;
+  font:bold 12px Arial,sans-serif;
+  letter-spacing:1px;
 }
-
-.calculator label {
-  display: block;
-  color: #d9c18b;
-  font: 12px Arial, sans-serif;
-  margin: 12px 0 5px;
+footer{
+  background:#080806;
+  border-top:1px solid #624b23;
+  text-align:center;
+  padding:32px 15px;
+  margin-top:55px;
 }
-
-.calculator input, .calculator select {
-  width: 100%;
+.footer-logo{
+  color:var(--light-gold);
+  font-size:25px;
+  letter-spacing:5px;
+  margin-bottom:8px;
 }
+footer p{color:#93866b;font:11px Arial,sans-serif;margin:7px}
+footer a{color:var(--gold);text-decoration:none}
 
-.result {
-  margin-top: 20px;
-  padding: 18px;
-  background: #080806;
-  border: 1px solid #4b391b;
-  text-align: center;
+@media(max-width:850px){
+  .rate-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:1fr}
 }
-
-.result span {
-  display: block;
-  color: #aa9a77;
-  font: 11px Arial, sans-serif;
+@media(max-width:600px){
+  nav{gap:15px}
+  nav a{font-size:10px}
+  .hero{padding-top:42px}
+  .rate-grid{gap:9px}
+  .rate-card{padding:18px 7px}
+  .rate-card h3{font-size:17px}
+  .price{font-size:16px}
+  .info-strip{gap:6px}
+  .info-box{padding:12px 5px}
+  .info-box strong{font-size:16px}
+  .calculator{padding:18px}
+  .desktop-ad{display:none}
 }
-
-.result strong {
-  display: block;
-  color: var(--light-gold);
-  font: bold 25px Arial, sans-serif;
-  margin-top: 8px;
-  overflow-wrap: anywhere;
-}
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin: 25px 0;
-}
-
-.blog-card {
-  padding: 22px;
-  background: linear-gradient(145deg, #1c170e, #0d0c09);
-  border: 1px solid #55401f;
-}
-
-.blog-card h3 {
-  color: var(--light-gold);
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.blog-card p {
-  color: #b8ae99;
-  font: 13px/1.8 Arial, sans-serif;
-}
-
-.about-box {
-  background: #100e0a;
-  border: 1px solid #49391e;
-  padding: 25px;
-  text-align: center;
-  margin: 25px 0;
-}
-
-.about-box p {
-  color: #b8ae99;
-  font: 13px/1.9 Arial, sans-serif;
-}
-
-footer {
-  background: #080806;
-  border-top: 1px solid #624b23;
-  text-align: center;
-  padding: 32px 15px;
-  margin-top: 55px;
-}
-
-.footer-logo {
-  color: var(--light-gold);
-  font-size: 25px;
-  letter-spacing: 5px;
-  margin-bottom: 8px;
-}
-
-footer p {
-  color: #93866b;
-  font: 11px Arial, sans-serif;
-  margin: 7px;
-}
-
-footer a {
-  color: var(--gold);
-  text-decoration: none;
-}
-
-@media(max-width:850px) {
-  .rate-grid { grid-template-columns: repeat(2, 1fr); }
-  .blog-grid { grid-template-columns: 1fr; }
-}
-
-@media(max-width:600px) {
-  nav { gap: 15px; }
-  nav a { font-size: 10px; }
-  .hero { padding-top: 42px; }
-  .rate-grid { gap: 9px; }
-  .rate-card { padding: 18px 7px; }
-  .rate-card h3 { font-size: 17px; }
-  .rate-card .price { font-size: 16px; }
-  .info-strip { gap: 6px; }
-  .info-box { padding: 12px 5px; }
-  .info-box strong { font-size: 16px; }
-  .calculator { padding: 18px; }
-  .desktop-ad { display: none; }
-}
-
-@media(min-width:601px) {
-  .mobile-ad { display: none; }
+@media(min-width:601px){
+  .mobile-ad{display:none}
 }
 </style>
 </head>
 
 <body>
-
 <div class="top-line"></div>
 
 <header>
@@ -480,21 +384,18 @@ footer a {
       <div class="unit">PRICE PER GRAM</div>
       <div class="tola" id="t24">Per tola: --</div>
     </div>
-
     <div class="rate-card">
       <h3>22K GOLD</h3>
       <div class="price" id="p22">Loading...</div>
       <div class="unit">PRICE PER GRAM</div>
       <div class="tola" id="t22">Per tola: --</div>
     </div>
-
     <div class="rate-card">
       <h3>21K GOLD</h3>
       <div class="price" id="p21">Loading...</div>
       <div class="unit">PRICE PER GRAM</div>
       <div class="tola" id="t21">Per tola: --</div>
     </div>
-
     <div class="rate-card">
       <h3>18K GOLD</h3>
       <div class="price" id="p18">Loading...</div>
@@ -504,18 +405,9 @@ footer a {
   </div>
 
   <div class="info-strip">
-    <div class="info-box">
-      <strong>24K</strong>
-      <span>PURE GOLD</span>
-    </div>
-    <div class="info-box">
-      <strong>31.10g</strong>
-      <span>ONE TROY OUNCE</span>
-    </div>
-    <div class="info-box">
-      <strong>11.66g</strong>
-      <span>APPROX. ONE TOLA</span>
-    </div>
+    <div class="info-box"><strong>24K</strong><span>PURE GOLD</span></div>
+    <div class="info-box"><strong>31.10g</strong><span>ONE TROY OUNCE</span></div>
+    <div class="info-box"><strong>11.66g</strong><span>APPROX. ONE TOLA</span></div>
   </div>
 </section>
 
@@ -565,14 +457,16 @@ footer a {
     <label for="weight">GOLD WEIGHT IN GRAMS</label>
     <input id="weight" type="number" min="0" step="any" placeholder="Enter weight">
 
-    <button style="width:100%;margin-top:12px" onclick="calculate()">CALCULATE GOLD VALUE</button>
+    <button style="width:100%;margin-top:12px" onclick="calculate()">
+      CALCULATE GOLD VALUE
+    </button>
 
     <div class="result">
       <span>ESTIMATED GOLD VALUE</span>
       <strong id="calcResult">--</strong>
     </div>
     <p style="color:#93866b;font:11px Arial;margin-top:12px">
-      This estimate excludes making charges, taxes and local dealer premiums.
+      Estimate excludes making charges, taxes and local dealer premiums.
     </p>
   </div>
 </section>
@@ -586,25 +480,36 @@ footer a {
 
 <section id="blog">
   <h2 class="section-title">Gold Market Insights</h2>
-  <p class="section-subtitle">Learn more about gold, purity and global market trends</p>
+  <p class="section-subtitle">Learn about gold, purity and global market trends</p>
 
   <div class="blog-grid">
     <article class="blog-card">
       <h3>Understanding 24K Gold</h3>
       <p>24-karat gold is considered pure gold. It is commonly used for investment and bullion, while jewellery often uses lower karat values.</p>
     </article>
-
     <article class="blog-card">
       <h3>What Moves Gold Prices?</h3>
       <p>Global demand, currency movements, inflation, interest rates and economic uncertainty can all influence international gold prices.</p>
     </article>
-
     <article class="blog-card">
       <h3>Gold Investment Basics</h3>
-      <p>Gold prices can rise or fall. Understand market risks, compare prices and check the purity and weight before purchasing gold.</p>
+      <p>Gold prices can rise or fall. Understand market risks, compare prices and check purity and weight before purchasing gold.</p>
     </article>
   </div>
 </section>
+
+<!-- AD 7: SMART LINK -->
+<div class="smart-link-box">
+  <div class="ad-label">SPONSORED</div>
+  <h3>Discover More</h3>
+  <p>Explore this sponsored link.</p>
+  <a class="smart-link-button"
+     href="https://araplhn.org/4/5803379e4e907cdedf7aa837fb5341a0"
+     target="_blank"
+     rel="nofollow sponsored noopener">
+     EXPLORE NOW
+  </a>
+</div>
 
 <section id="about">
   <h2 class="section-title">About GoldLux</h2>
@@ -631,21 +536,18 @@ footer a {
   <p><a href="#home">BACK TO TOP ↑</a></p>
 </footer>
 
+<!-- AD 8: POPUP AD -->
+<script data-cfasync="false" src="https://abscloud.org/1/3cddf8de97d5bd4ed4c672085f6302a5"></script>
+
 <script>
 let goldUSD = 0;
 let currentCurrency = "USD";
+
 let exchangeRates = {
   USD: 1,
   PKR: 280,
   AED: 3.67,
   SAR: 3.75
-};
-
-const currencyNames = {
-  USD: "USD",
-  PKR: "PKR",
-  AED: "AED",
-  SAR: "SAR"
 };
 
 async function loadGold() {
@@ -681,7 +583,6 @@ async function loadGold() {
     }
 
     updateDisplay();
-
     status.textContent =
       "Latest available data • Updated: " + new Date().toLocaleString();
 
@@ -695,14 +596,13 @@ async function loadGold() {
 function formatMoney(amount) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: currencyNames[currentCurrency],
+    currency: currentCurrency,
     maximumFractionDigits: 2
   }).format(amount);
 }
 
 function updateDisplay() {
   currentCurrency = document.getElementById("currency").value;
-
   if (!goldUSD) return;
 
   const exchange = exchangeRates[currentCurrency] || 1;
