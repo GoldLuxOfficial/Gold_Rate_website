@@ -3,387 +3,758 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GoldLux - Live international gold rates, gold price calculator and gold market updates.">
-<meta name="theme-color" content="#090909">
-<title>GoldLux | Live Gold Rates</title>
+<meta name="theme-color" content="#080808">
+<meta name="description" content="GoldLux - Live international gold rates, gold calculator and global gold market updates.">
+<title>GoldLux | Luxury Gold Market</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#090909;
- color:#f5f5f5;
- line-height:1.6;
+:root {
+  --gold: #d6ad55;
+  --light-gold: #f4df9b;
+  --dark-gold: #8e6928;
+  --black: #080808;
+  --panel: #14120e;
+  --text: #f5f0e5;
+  --muted: #aaa18f;
 }
-header{
- background:linear-gradient(120deg,#17120a,#080808);
- border-bottom:1px solid #b38a35;
- padding:22px 15px;
- text-align:center;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.logo{
- color:#e6bd62;
- font-size:34px;
- font-weight:bold;
- letter-spacing:3px;
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at top, #29200f 0%, #0a0907 42%, #050505 100%);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
 }
-.tagline{color:#aaa;font-size:13px}
-nav{
- display:flex;justify-content:center;gap:22px;
- flex-wrap:wrap;padding:13px;background:#111;
+
+a { color: inherit; }
+
+.top-line {
+  height: 3px;
+  background: linear-gradient(90deg, #5b4215, #f5dc94, #9b7027, #f5dc94, #5b4215);
 }
-nav a{color:#e6bd62;text-decoration:none;font-size:14px}
-.container{width:94%;max-width:1100px;margin:auto}
-.ad{margin:18px auto;text-align:center;overflow:hidden}
-.ad-label{font-size:10px;color:#777;margin-bottom:4px}
-h2{
- color:#e6bd62;margin:28px 0 15px;
- border-bottom:1px solid #493a1b;padding-bottom:8px;
+
+header {
+  text-align: center;
+  padding: 30px 15px 24px;
+  background: linear-gradient(180deg, #171208, #090806);
+  border-bottom: 1px solid #5b451e;
 }
-.hero{text-align:center;padding:28px 10px}
-.hero h1{font-size:29px;color:#e6bd62}
-.hero p{color:#aaa;margin-top:8px}
-.controls{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;margin:20px 0;
+
+.logo {
+  font-size: clamp(35px, 7vw, 55px);
+  font-weight: bold;
+  letter-spacing: 7px;
+  color: var(--light-gold);
+  text-shadow: 0 0 22px #c99b3c55;
 }
-select,input,button{
- padding:12px;border-radius:6px;border:1px solid #a98435;
- background:#171717;color:white;font-size:15px;
+
+.logo span { color: #fff; }
+
+.tagline {
+  color: #b7a477;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 5px;
 }
-button{
- background:#c49a42;color:#111;font-weight:bold;
- cursor:pointer;
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 14px 10px;
+  background: #0d0c09;
+  border-bottom: 1px solid #3a2d17;
+  font-family: Arial, sans-serif;
 }
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:14px;
+
+nav a {
+  text-decoration: none;
+  color: #d7c18d;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
 }
-.card{
- background:linear-gradient(145deg,#1b1b1b,#101010);
- border:1px solid #55431e;border-radius:10px;
- padding:19px;text-align:center;
+
+nav a:hover { color: #fff0bd; }
+
+.container {
+  width: 92%;
+  max-width: 1120px;
+  margin: auto;
 }
-.card h3{color:#e6bd62;margin-bottom:8px}
-.price{font-size:25px;font-weight:bold;color:#fff}
-.small{font-size:13px;color:#aaa}
-.status{text-align:center;color:#aaa;font-size:13px;margin:12px}
-.calculator{
- background:#151515;border:1px solid #55431e;
- padding:20px;border-radius:10px;margin-top:15px;
+
+.hero {
+  text-align: center;
+  padding: 65px 12px 35px;
 }
-.calculator input,.calculator select{width:100%;margin:7px 0 15px}
-.result{font-size:22px;color:#e6bd62;font-weight:bold}
-.article{
- background:#131313;border:1px solid #302818;
- padding:18px;border-radius:9px;margin:12px 0;
+
+.eyebrow {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 12px;
 }
-.article h3{color:#e6bd62;margin-bottom:8px}
-.article p{color:#bbb}
-footer{
- margin-top:35px;padding:25px 12px;text-align:center;
- background:#111;border-top:1px solid #55431e;color:#999;
+
+.hero h1 {
+  color: var(--light-gold);
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 14px;
 }
-footer a{color:#e6bd62;text-decoration:none}
-@media(max-width:600px){
- .logo{font-size:29px}
- .hero h1{font-size:23px}
- nav{gap:13px}
- .desktop-ad{display:none}
+
+.hero p {
+  color: #bdb29b;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
 }
-@media(min-width:601px){
- .mobile-ad{display:none}
+
+.gold-line {
+  width: 85px;
+  height: 2px;
+  margin: 22px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-title {
+  color: var(--light-gold);
+  font-size: 25px;
+  text-align: center;
+  margin: 45px 0 7px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.ad-slot {
+  text-align: center;
+  margin: 25px auto;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.ad-label {
+  color: #74684e;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.ad-slot iframe {
+  max-width: 100%;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px auto;
+}
+
+select, input, button {
+  background: #17140e;
+  color: #f5e6bf;
+  border: 1px solid #80612a;
+  border-radius: 4px;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(135deg, #f1d58c, #a77a2b);
+  color: #171006;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #fff0bd;
+  transform: translateY(-2px);
+}
+
+.status {
+  text-align: center;
+  color: #bba36d;
+  font: 11px Arial, sans-serif;
+  margin: 12px 0 22px;
+}
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.rate-card {
+  background: linear-gradient(145deg, #211a0e, #0e0d0a);
+  border: 1px solid #755723;
+  padding: 25px 12px;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 10px 25px #0008;
+  transition: .3s;
+}
+
+.rate-card:hover {
+  border-color: var(--light-gold);
+  transform: translateY(-4px);
+}
+
+.rate-card h3 {
+  color: var(--light-gold);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.rate-card .price {
+  font-family: Arial, sans-serif;
+  color: #fff0bd;
+  font-size: 21px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.rate-card .unit {
+  color: #a99c80;
+  font: 11px Arial, sans-serif;
+  margin-top: 5px;
+}
+
+.rate-card .tola {
+  color: #d5b86e;
+  font: 12px Arial, sans-serif;
+  margin-top: 12px;
+}
+
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.info-box {
+  border: 1px solid #49391e;
+  background: #100e0a;
+  padding: 17px;
+  text-align: center;
+}
+
+.info-box strong {
+  display: block;
+  color: var(--light-gold);
+  font-size: 20px;
+}
+
+.info-box span {
+  color: #a99c80;
+  font: 10px Arial, sans-serif;
+}
+
+.calculator {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 28px;
+  background: linear-gradient(145deg, #20190e, #0e0d0a);
+  border: 1px solid #80612a;
+  border-radius: 5px;
+}
+
+.calculator label {
+  display: block;
+  color: #d9c18b;
+  font: 12px Arial, sans-serif;
+  margin: 12px 0 5px;
+}
+
+.calculator input, .calculator select {
+  width: 100%;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  background: #080806;
+  border: 1px solid #4b391b;
+  text-align: center;
+}
+
+.result span {
+  display: block;
+  color: #aa9a77;
+  font: 11px Arial, sans-serif;
+}
+
+.result strong {
+  display: block;
+  color: var(--light-gold);
+  font: bold 25px Arial, sans-serif;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.blog-card {
+  padding: 22px;
+  background: linear-gradient(145deg, #1c170e, #0d0c09);
+  border: 1px solid #55401f;
+}
+
+.blog-card h3 {
+  color: var(--light-gold);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.blog-card p {
+  color: #b8ae99;
+  font: 13px/1.8 Arial, sans-serif;
+}
+
+.about-box {
+  background: #100e0a;
+  border: 1px solid #49391e;
+  padding: 25px;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.about-box p {
+  color: #b8ae99;
+  font: 13px/1.9 Arial, sans-serif;
+}
+
+footer {
+  background: #080806;
+  border-top: 1px solid #624b23;
+  text-align: center;
+  padding: 32px 15px;
+  margin-top: 55px;
+}
+
+.footer-logo {
+  color: var(--light-gold);
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin-bottom: 8px;
+}
+
+footer p {
+  color: #93866b;
+  font: 11px Arial, sans-serif;
+  margin: 7px;
+}
+
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+@media(max-width:850px) {
+  .rate-grid { grid-template-columns: repeat(2, 1fr); }
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:600px) {
+  nav { gap: 15px; }
+  nav a { font-size: 10px; }
+  .hero { padding-top: 42px; }
+  .rate-grid { gap: 9px; }
+  .rate-card { padding: 18px 7px; }
+  .rate-card h3 { font-size: 17px; }
+  .rate-card .price { font-size: 16px; }
+  .info-strip { gap: 6px; }
+  .info-box { padding: 12px 5px; }
+  .info-box strong { font-size: 16px; }
+  .calculator { padding: 18px; }
+  .desktop-ad { display: none; }
+}
+
+@media(min-width:601px) {
+  .mobile-ad { display: none; }
 }
 </style>
 </head>
 
 <body>
 
+<div class="top-line"></div>
+
 <header>
- <div class="logo">GOLDLUX</div>
- <div class="tagline">LIVE GOLD RATES • WORLDWIDE MARKET</div>
+  <div class="logo">GOLD<span>LUX</span></div>
+  <div class="tagline">THE WORLD OF GOLD • ELEGANCE • VALUE</div>
 </header>
 
 <nav>
- <a href="#home">Home</a>
- <a href="#rates">Gold Rates</a>
- <a href="#calculator">Calculator</a>
- <a href="#blog">Gold Blog</a>
- <a href="#about">About</a>
+  <a href="#home">HOME</a>
+  <a href="#rates">GOLD RATES</a>
+  <a href="#calculator">CALCULATOR</a>
+  <a href="#blog">GOLD INSIGHTS</a>
+  <a href="#about">ABOUT</a>
 </nav>
 
 <!-- AD 1: 728x90 DESKTOP HORIZONTAL -->
-<div class="ad desktop-ad">
- <div class="ad-label">Advertisement</div>
- <script>
-  atOptions = {
-   'key' : 'ed60f412bdae143b1b7d24314cccfa65',
-   'format' : 'iframe',
-   'height' : 90,
-   'width' : 728,
-   'params' : {}
-  };
- </script>
- <script data-cfasync="false" src="https://bauval.org/22/ed60f412bdae143b1b7d24314cccfa65"></script>
+<div class="ad-slot desktop-ad">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+    atOptions = {
+      'key' : 'ed60f412bdae143b1b7d24314cccfa65',
+      'format' : 'iframe',
+      'height' : 90,
+      'width' : 728,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/ed60f412bdae143b1b7d24314cccfa65"></script>
 </div>
 
-<!-- AD 3: MOBILE BANNER -->
-<div class="ad mobile-ad">
- <div class="ad-label">Advertisement</div>
- <script>
-  atOptions = {
-   'key' : 'ebaebea44f613b1b3853681796114ff7',
-   'format' : 'iframe',
-   'height' : 50,
-   'width' : 320,
-   'params' : {}
-  };
- </script>
- <script data-cfasync="false" src="https://bauval.org/22/ebaebea44f613b1b3853681796114ff7"></script>
+<!-- AD 3: 320x50 MOBILE BANNER -->
+<div class="ad-slot mobile-ad">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+    atOptions = {
+      'key' : 'ebaebea44f613b1b3853681796114ff7',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/ebaebea44f613b1b3853681796114ff7"></script>
 </div>
 
-<div class="container">
+<main class="container">
 
 <section class="hero" id="home">
- <h1>Live International Gold Rates</h1>
- <p>Check the latest gold prices around the world.</p>
+  <div class="eyebrow">PREMIUM GOLD MARKET EXPERIENCE</div>
+  <h1>Discover The True Value Of Gold</h1>
+  <div class="gold-line"></div>
+  <p>Live international gold prices, market insights and smart calculations.</p>
 </section>
 
 <div class="controls">
- <select id="currency" onchange="updateDisplay()">
-  <option value="USD">USD - US Dollar</option>
-  <option value="PKR">PKR - Pakistani Rupee</option>
-  <option value="AED">AED - UAE Dirham</option>
-  <option value="SAR">SAR - Saudi Riyal</option>
- </select>
- <button onclick="loadGold()">Refresh Gold Rates</button>
+  <select id="currency">
+    <option value="USD">USD - US Dollar</option>
+    <option value="PKR">PKR - Pakistani Rupee</option>
+    <option value="AED">AED - UAE Dirham</option>
+    <option value="SAR">SAR - Saudi Riyal</option>
+  </select>
+  <button onclick="loadGold()">REFRESH RATES</button>
 </div>
 
-<div class="status" id="status">Loading latest gold prices...</div>
+<div class="status" id="status">Connecting to live gold market...</div>
 
 <section id="rates">
- <h2>Today's Gold Rates</h2>
- <div class="cards">
-  <div class="card">
-   <h3>24K Gold</h3>
-   <div class="price" id="p24">Loading...</div>
-   <div class="small">Per gram</div>
-   <p class="small" id="t24">Per tola: --</p>
+  <h2 class="section-title">Today's Gold Rates</h2>
+  <p class="section-subtitle">International spot price converted into selected currency</p>
+
+  <div class="rate-grid">
+    <div class="rate-card">
+      <h3>24K GOLD</h3>
+      <div class="price" id="p24">Loading...</div>
+      <div class="unit">PRICE PER GRAM</div>
+      <div class="tola" id="t24">Per tola: --</div>
+    </div>
+
+    <div class="rate-card">
+      <h3>22K GOLD</h3>
+      <div class="price" id="p22">Loading...</div>
+      <div class="unit">PRICE PER GRAM</div>
+      <div class="tola" id="t22">Per tola: --</div>
+    </div>
+
+    <div class="rate-card">
+      <h3>21K GOLD</h3>
+      <div class="price" id="p21">Loading...</div>
+      <div class="unit">PRICE PER GRAM</div>
+      <div class="tola" id="t21">Per tola: --</div>
+    </div>
+
+    <div class="rate-card">
+      <h3>18K GOLD</h3>
+      <div class="price" id="p18">Loading...</div>
+      <div class="unit">PRICE PER GRAM</div>
+      <div class="tola" id="t18">Per tola: --</div>
+    </div>
   </div>
-  <div class="card">
-   <h3>22K Gold</h3>
-   <div class="price" id="p22">Loading...</div>
-   <div class="small">Per gram</div>
-   <p class="small" id="t22">Per tola: --</p>
+
+  <div class="info-strip">
+    <div class="info-box">
+      <strong>24K</strong>
+      <span>PURE GOLD</span>
+    </div>
+    <div class="info-box">
+      <strong>31.10g</strong>
+      <span>ONE TROY OUNCE</span>
+    </div>
+    <div class="info-box">
+      <strong>11.66g</strong>
+      <span>APPROX. ONE TOLA</span>
+    </div>
   </div>
-  <div class="card">
-   <h3>21K Gold</h3>
-   <div class="price" id="p21">Loading...</div>
-   <div class="small">Per gram</div>
-   <p class="small" id="t21">Per tola: --</p>
-  </div>
-  <div class="card">
-   <h3>18K Gold</h3>
-   <div class="price" id="p18">Loading...</div>
-   <div class="small">Per gram</div>
-   <p class="small" id="t18">Per tola: --</p>
-  </div>
- </div>
- <p class="small" style="text-align:center;margin-top:12px">
-  Approximate rates based on international spot gold price.
-  Local market prices may differ.
- </p>
 </section>
 
-<!-- AD 2: 160x600 VERTICAL -->
-<div class="ad desktop-ad">
- <div class="ad-label">Advertisement</div>
- <script>
-  atOptions = {
-   'key' : '6172db531349ba93a5bcd153adff67b2',
-   'format' : 'iframe',
-   'height' : 600,
-   'width' : 160,
-   'params' : {}
-  };
- </script>
- <script data-cfasync="false" src="https://bauval.org/22/6172db531349ba93a5bcd153adff67b2"></script>
+<!-- AD 2: 160x600 VERTICAL BANNER -->
+<div class="ad-slot desktop-ad">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+    atOptions = {
+      'key' : '6172db531349ba93a5bcd153adff67b2',
+      'format' : 'iframe',
+      'height' : 600,
+      'width' : 160,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/6172db531349ba93a5bcd153adff67b2"></script>
 </div>
 
 <!-- AD 4: 300x250 RECTANGLE -->
-<div class="ad">
- <div class="ad-label">Advertisement</div>
- <script>
-  atOptions = {
-   'key' : '25e7809a9f5bed4c3a354035deedbe28',
-   'format' : 'iframe',
-   'height' : 250,
-   'width' : 300,
-   'params' : {}
-  };
- </script>
- <script data-cfasync="false" src="https://bauval.org/22/25e7809a9f5bed4c3a354035deedbe28"></script>
+<div class="ad-slot">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+    atOptions = {
+      'key' : '25e7809a9f5bed4c3a354035deedbe28',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/25e7809a9f5bed4c3a354035deedbe28"></script>
 </div>
 
 <section id="calculator">
- <h2>Gold Price Calculator</h2>
- <div class="calculator">
-  <label>Gold Purity</label>
-  <select id="purity" onchange="calculate()">
-   <option value="24">24K</option>
-   <option value="22">22K</option>
-   <option value="21">21K</option>
-   <option value="18">18K</option>
-  </select>
+  <h2 class="section-title">Gold Price Calculator</h2>
+  <p class="section-subtitle">Calculate the estimated value of your gold</p>
 
-  <label>Weight (grams)</label>
-  <input type="number" id="weight" placeholder="Enter gold weight" oninput="calculate()">
+  <div class="calculator">
+    <label for="purity">SELECT GOLD PURITY</label>
+    <select id="purity">
+      <option value="24">24 Karat</option>
+      <option value="22">22 Karat</option>
+      <option value="21">21 Karat</option>
+      <option value="18">18 Karat</option>
+    </select>
 
-  <p>Estimated Gold Value:</p>
-  <div class="result" id="calcResult">--</div>
- </div>
+    <label for="weight">GOLD WEIGHT IN GRAMS</label>
+    <input id="weight" type="number" min="0" step="any" placeholder="Enter weight">
+
+    <button style="width:100%;margin-top:12px" onclick="calculate()">CALCULATE GOLD VALUE</button>
+
+    <div class="result">
+      <span>ESTIMATED GOLD VALUE</span>
+      <strong id="calcResult">--</strong>
+    </div>
+    <p style="color:#93866b;font:11px Arial;margin-top:12px">
+      This estimate excludes making charges, taxes and local dealer premiums.
+    </p>
+  </div>
 </section>
 
 <!-- AD 5: NATIVE BANNER -->
-<div class="ad">
- <div class="ad-label">Advertisement</div>
- <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/255e694a732bd2f411fc7394d6e9384d"></script>
- <div id="container-255e694a732bd2f411fc7394d6e9384d"></div>
+<div class="ad-slot">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/255e694a732bd2f411fc7394d6e9384d"></script>
+  <div id="container-255e694a732bd2f411fc7394d6e9384d"></div>
 </div>
 
 <section id="blog">
- <h2>Gold Market Information</h2>
+  <h2 class="section-title">Gold Market Insights</h2>
+  <p class="section-subtitle">Learn more about gold, purity and global market trends</p>
 
- <div class="article">
-  <h3>What Determines Gold Prices?</h3>
-  <p>Gold prices can change due to international demand, currency movements, inflation, interest rates and global economic conditions.</p>
- </div>
+  <div class="blog-grid">
+    <article class="blog-card">
+      <h3>Understanding 24K Gold</h3>
+      <p>24-karat gold is considered pure gold. It is commonly used for investment and bullion, while jewellery often uses lower karat values.</p>
+    </article>
 
- <div class="article">
-  <h3>Understanding Gold Purity</h3>
-  <p>24K gold is considered pure gold. 22K, 21K and 18K gold contain other metals mixed with gold and are commonly used in jewellery.</p>
- </div>
+    <article class="blog-card">
+      <h3>What Moves Gold Prices?</h3>
+      <p>Global demand, currency movements, inflation, interest rates and economic uncertainty can all influence international gold prices.</p>
+    </article>
 
- <div class="article">
-  <h3>Gold Investment Basics</h3>
-  <p>Gold prices can rise or fall. Always compare market prices, understand local charges and research carefully before making a purchase.</p>
- </div>
+    <article class="blog-card">
+      <h3>Gold Investment Basics</h3>
+      <p>Gold prices can rise or fall. Understand market risks, compare prices and check the purity and weight before purchasing gold.</p>
+    </article>
+  </div>
 </section>
 
 <section id="about">
- <h2>About GoldLux</h2>
- <div class="article">
-  <p>GoldLux provides international gold price information, gold purity comparisons and a simple gold calculator. Our aim is to make gold market information easy to understand.</p>
- </div>
+  <h2 class="section-title">About GoldLux</h2>
+  <div class="gold-line"></div>
+  <div class="about-box">
+    <p>
+      GoldLux is your destination for international gold price information.
+      Explore gold purity rates, use our simple gold calculator and learn
+      about the global gold market — all in a premium black and gold experience.
+    </p>
+  </div>
 </section>
 
-</div>
+</main>
 
 <!-- AD 6: SOCIAL BAR -->
 <script data-cfasync="false" src="https://bauval.org/14/d8c5abd0534f7b80e44d36b2bd49fea7"></script>
 
 <footer>
- <p>© 2026 GoldLux. All Rights Reserved.</p>
- <p>Gold prices are indicative and may differ from local market rates.</p>
- <p><a href="#home">Back to Top</a></p>
+  <div class="footer-logo">GOLDLUX</div>
+  <p>THE WORLD OF GOLD • ELEGANCE • VALUE</p>
+  <p>© 2026 GoldLux. All Rights Reserved.</p>
+  <p>Gold prices are indicative and may differ from local market rates.</p>
+  <p><a href="#home">BACK TO TOP ↑</a></p>
 </footer>
 
 <script>
 let goldUSD = 0;
-let rates = {USD:1,PKR:280,AED:3.67,SAR:3.75};
 let currentCurrency = "USD";
+let exchangeRates = {
+  USD: 1,
+  PKR: 280,
+  AED: 3.67,
+  SAR: 3.75
+};
 
-async function loadGold(){
- const status = document.getElementById("status");
- status.textContent = "Updating latest gold prices...";
+const currencyNames = {
+  USD: "USD",
+  PKR: "PKR",
+  AED: "AED",
+  SAR: "SAR"
+};
 
- try{
-  const goldResponse = await fetch("https://api.gold-api.com/price/XAU");
-  if(!goldResponse.ok) throw new Error("Gold API unavailable");
-  const goldData = await goldResponse.json();
+async function loadGold() {
+  const status = document.getElementById("status");
+  status.textContent = "Updating international gold prices...";
 
-  goldUSD = Number(goldData.price);
-  if(!goldUSD) throw new Error("Gold price unavailable");
+  try {
+    const goldResponse = await fetch("https://api.gold-api.com/price/XAU");
+    if (!goldResponse.ok) throw new Error("Gold price service unavailable");
 
-  try{
-   const fxResponse = await fetch("https://open.er-api.com/v6/latest/USD");
-   const fxData = await fxResponse.json();
-   if(fxData.rates){
-    rates.PKR = fxData.rates.PKR || rates.PKR;
-    rates.AED = fxData.rates.AED || rates.AED;
-    rates.SAR = fxData.rates.SAR || rates.SAR;
-   }
-  }catch(fxError){
-   console.log("Exchange rate update unavailable.");
+    const goldData = await goldResponse.json();
+    const newPrice = Number(goldData.price);
+
+    if (!Number.isFinite(newPrice) || newPrice <= 0) {
+      throw new Error("Invalid gold price");
+    }
+
+    goldUSD = newPrice;
+
+    try {
+      const fxResponse = await fetch("https://open.er-api.com/v6/latest/USD");
+      if (fxResponse.ok) {
+        const fxData = await fxResponse.json();
+
+        if (fxData.result === "success" && fxData.rates) {
+          exchangeRates.PKR = fxData.rates.PKR || exchangeRates.PKR;
+          exchangeRates.AED = fxData.rates.AED || exchangeRates.AED;
+          exchangeRates.SAR = fxData.rates.SAR || exchangeRates.SAR;
+        }
+      }
+    } catch (fxError) {
+      console.warn("Exchange rate update unavailable.");
+    }
+
+    updateDisplay();
+
+    status.textContent =
+      "Latest available data • Updated: " + new Date().toLocaleString();
+
+  } catch (error) {
+    status.textContent =
+      "Unable to load live prices. Please refresh or try again later.";
+    console.error(error);
+  }
+}
+
+function formatMoney(amount) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: currencyNames[currentCurrency],
+    maximumFractionDigits: 2
+  }).format(amount);
+}
+
+function updateDisplay() {
+  currentCurrency = document.getElementById("currency").value;
+
+  if (!goldUSD) return;
+
+  const exchange = exchangeRates[currentCurrency] || 1;
+  const price24 = (goldUSD * exchange) / 31.1034768;
+
+  const purities = [
+    { id: "24", purity: 24 },
+    { id: "22", purity: 22 },
+    { id: "21", purity: 21 },
+    { id: "18", purity: 18 }
+  ];
+
+  purities.forEach(item => {
+    const gramPrice = price24 * item.purity / 24;
+    const tolaPrice = gramPrice * 11.6638;
+
+    document.getElementById("p" + item.id).textContent =
+      formatMoney(gramPrice);
+
+    document.getElementById("t" + item.id).textContent =
+      "Per tola: " + formatMoney(tolaPrice);
+  });
+
+  calculate();
+}
+
+function calculate() {
+  if (!goldUSD) return;
+
+  const purity = Number(document.getElementById("purity").value);
+  const weight = Number(document.getElementById("weight").value);
+  const exchange = exchangeRates[currentCurrency] || 1;
+
+  if (!Number.isFinite(weight) || weight <= 0) {
+    document.getElementById("calcResult").textContent = "--";
+    return;
   }
 
-  updateDisplay();
-  status.textContent = "Latest available gold price updated. " + new Date().toLocaleString();
+  const pureGoldPerGram = (goldUSD * exchange) / 31.1034768;
+  const selectedGoldPerGram = pureGoldPerGram * (purity / 24);
+  const total = selectedGoldPerGram * weight;
 
- }catch(error){
-  status.textContent = "Live rates could not load. Please try again later.";
-  console.error(error);
- }
+  document.getElementById("calcResult").textContent =
+    formatMoney(total);
 }
 
-function money(value){
- return new Intl.NumberFormat("en-US",{
-  style:"currency",
-  currency:currentCurrency,
-  maximumFractionDigits:2
- }).format(value);
-}
+document.getElementById("currency").addEventListener("change", updateDisplay);
+document.getElementById("purity").addEventListener("change", calculate);
+document.getElementById("weight").addEventListener("input", calculate);
 
-function updateDisplay(){
- currentCurrency = document.getElementById("currency").value;
- const rate = rates[currentCurrency] || 1;
-
- if(!goldUSD){
-  document.getElementById("status").textContent = "Waiting for live gold price...";
-  return;
- }
-
- const gram24 = (goldUSD * rate) / 31.1034768;
- const gram22 = gram24 * 22/24;
- const gram21 = gram24 * 21/24;
- const gram18 = gram24 * 18/24;
-
- const values = [
-  {id:"24",price:gram24},
-  {id:"22",price:gram22},
-  {id:"21",price:gram21},
-  {id:"18",price:gram18}
- ];
-
- values.forEach(item=>{
-  document.getElementById("p"+item.id).textContent = money(item.price);
-  document.getElementById("t"+item.id).textContent =
-   "Per tola: " + money(item.price * 11.6638);
- });
-
- calculate();
-}
-
-function calculate(){
- if(!goldUSD) return;
-
- const purity = Number(document.getElementById("purity").value);
- const weight = Number(document.getElementById("weight").value);
- const rate = rates[currentCurrency] || 1;
-
- if(!weight || weight <= 0){
-  document.getElementById("calcResult").textContent = "--";
-  return;
- }
-
- const pricePerGram = (goldUSD * rate / 31.1034768) * (purity/24);
- document.getElementById("calcResult").textContent =
-  money(pricePerGram * weight);
-}
-
-document.getElementById("currency").addEventListener("change",updateDisplay);
 loadGold();
-setInterval(loadGold,300000);
+setInterval(loadGold, 300000);
 </script>
 
 </body>
