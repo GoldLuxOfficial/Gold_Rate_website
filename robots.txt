@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://goldluxofficial.github.io/Gold_Rate_website/sitemap.xml
